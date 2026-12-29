@@ -48,6 +48,9 @@ h3{font-size:14px;color:var(--dim);font-weight:600;margin-bottom:8px}
 .skills img{width:56px;height:56px;border-radius:8px}
 .skills li+li::before{content:"";position:absolute;left:-19px;top:50%;width:10px;height:10px;margin-top:-5px;border:solid var(--gold);border-width:3px 3px 0 0;transform:rotate(45deg)}
 .note{background:var(--gold);color:#11151b;border-radius:10px;padding:10px 16px;margin-bottom:18px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.say{flex:1 1 300px}.joke{font-weight:400;margin-top:4px;min-height:3em;max-width:95ch}
+#more{min-height:36px;padding:0 14px;margin-top:6px;border:0;border-radius:8px;background:#11151b;color:#fff;font-size:14px;cursor:pointer}#more:focus-visible{outline-color:#11151b}
+@media(max-width:760px){.joke{min-height:6em}}
 #dance{display:flex;align-items:flex-end;gap:10px;height:66px}
 #dance svg{display:block;height:auto;shape-rendering:crispEdges}
 #dance .t{width:33px;transform-origin:50% 100%;animation:hop .8s infinite}
@@ -87,7 +90,7 @@ footer{color:var(--dim);font-size:14px;margin-top:22px}footer a{color:var(--gold
 <input id="q" type="search" placeholder="Знайти героя" aria-label="Знайти героя" autocomplete="off">
 <div id="list"></div>
 </aside>
-<main><div class="note"><p>Для Василя: голда спільна. На велосипеді їздити тільки вперед</p><div id="dance" role="img" aria-label="Піксельний шаман танцює з тотемами"></div></div><div id="main"></div></main>
+<main><div class="note"><div class="say"><p>Для Василя: голда спільна. На велосипеді їздити тільки вперед</p><p class="joke"><b>Чому Василь назвався Тотем?</b> <span id="joke"></span></p><button id="more" type="button">Ще анекдот</button></div><div id="dance" role="img" aria-label="Піксельний шаман танцює з тотемами"></div></div><div id="main"></div></main>
 </div>
 <script>
 {
@@ -137,6 +140,17 @@ function list() {
   const q = $('q').value.trim().toLowerCase();
   document.querySelectorAll('#list button').forEach(b => b.hidden = !b.textContent.toLowerCase().includes(q));
 }
+const JOKES = [
+  'Бо в тімфайті стоїть на місці, світиться і всім заважає.',
+  'Його поставили на лінію, він і стоїть. «А фармити?» «Тотеми не фармлять, тотеми надихають».',
+  'Шаман поставив чотири тотеми, а в бій пішло п’ять. П’ятий одразу спитав, де спільна голда.',
+  'Бо живе кілька секунд, зате вся команда потім каже: «Ну, хоч когось затримав».',
+  'Купили йому велосипед, а він їде тільки вперед. Каже, у тотемів заднього ходу немає.',
+];
+let joke = Math.floor(Math.random() * JOKES.length);
+const tell = () => { $('joke').textContent = JOKES[joke++ % JOKES.length]; };
+$('more').addEventListener('click', tell);
+tell();
 // піксельні спрайти: задано ліву половину, права дзеркальна
 const COL = { k: '#1b1226', s: '#3f7fd0', h: '#e8471c', e: '#fff27a', w: '#ffffff', r: '#7a35b8', g: '#e39a12', b: '#9a5a24', t: '#1fa58c' };
 const HEAD = ['......h.h', '......hhh', '.....hhhh', '....khhhh', '....kssss', '....kseks', '....kssss', '....ksswk', '.....kkkk'];
