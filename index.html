@@ -167,9 +167,9 @@ const ROCKETA_JOKES = [
 const RUBICK_JOKES = [
   'Бо свого нічого не має, зате чужим користується краще за власника.',
   'Бо вкрав у Василя ракету, вкрав тотем, а тепер придивляється до велосипеда.',
-  'Бо коли голда спільна, він дякує так, ніби вона вже його.',
-  'Команда питає: «Павле, який у тебе план?» А він: «Зараз побачу ваш і скажу».',
-  'Бо навіть цей анекдот спершу розповів Василь.',
+  'Команда питає: «Хто забрав спільну голду?» А у відповідь капсом: «THIS IS RYBIKKK!»',
+  'Бо хотів написати Rubick, але правильні літери ще ні в кого не вкрав.',
+  'Бо щоразу, як краде чужий скіл, кричить це на всю карту. Так капсом і записали.',
 ];
 const VALERA_JOKES = [
   'Бо на базі всім каже «don’t be evil», а сам уже доїдає спільну голду.',
@@ -185,7 +185,7 @@ const VALERA_JOKES = [
   'Бо на мітингу він мовчить, бо вже шукає гру. А в грі мовчить, бо почався мітинг.',
 ];
 // по черзі; у Валери анекдотів удвічі більше, тому він двічі в колі
-const JOKES = TOTEM_JOKES.flatMap((t, i) => [['Чому Василь назвався Тотем?', t], ['Чому Валера dontbeev1l?', VALERA_JOKES[i + 5]], ['Чому Василь назвався Rocketa?', ROCKETA_JOKES[i]], ['Чому Павло це Rubick?', RUBICK_JOKES[i]], ['Чому Валера dontbeev1l?', VALERA_JOKES[i]]]);
+const JOKES = TOTEM_JOKES.flatMap((t, i) => [['Чому Василь назвався Тотем?', t], ['Чому Валера dontbeev1l?', VALERA_JOKES[i + 5]], ['Чому Василь назвався Rocketa?', ROCKETA_JOKES[i]], ['Чому Павло THIS IS RYBIKKK?', RUBICK_JOKES[i]], ['Чому Валера dontbeev1l?', VALERA_JOKES[i]]]);
 let joke = Math.floor(Math.random() * JOKES.length);
 const tell = () => { [$('nick').textContent, $('joke').textContent] = JOKES[joke++ % JOKES.length]; };
 $('more').addEventListener('click', tell);
