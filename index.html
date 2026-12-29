@@ -53,7 +53,10 @@ h3{font-size:14px;color:var(--dim);font-weight:600;margin-bottom:8px}
 #tip div{display:flex;align-items:center;gap:8px;padding:2px 0}#tip img{width:32px;height:24px;border-radius:4px;object-fit:cover;flex:none}
 #tip .g{width:15px;height:auto}#tip .big{font-size:16px;font-weight:600;padding-bottom:6px}#tip .big>img{width:46px;height:34px}
 #tip ul ul{margin-left:15px;padding-left:12px;border-left:2px solid var(--line)}#tip ul ul div{color:var(--dim)}#tip p{color:var(--dim);margin-top:6px}
-.note{background:var(--gold);color:#11151b;border-radius:10px;padding:10px 16px;margin-bottom:18px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.note[hidden],body:not(.nonote) #back{display:none}
+#close{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;border-radius:8px;background:none;color:#11151b;font-size:26px;line-height:1;cursor:pointer}#close:hover{background:rgba(0,0,0,.12)}#close:focus-visible{outline-color:#11151b}
+#back{min-height:36px;padding:0;margin-left:16px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.note{position:relative;padding-right:56px!important;background:var(--gold);color:#11151b;border-radius:10px;padding:10px 16px;margin-bottom:18px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
 .say{flex:1 1 300px}.joke{font-weight:400;margin-top:4px;min-height:3em;max-width:95ch}
 #more{min-height:36px;padding:0 14px;margin-top:6px;border:0;border-radius:8px;background:#11151b;color:#fff;font-size:14px;cursor:pointer}#more:focus-visible{outline-color:#11151b}
 @media(max-width:760px){.joke{min-height:6em}}
@@ -96,7 +99,7 @@ footer{color:var(--dim);font-size:14px;margin-top:22px}footer a{color:var(--gold
 <input id="q" type="search" placeholder="Знайти героя" aria-label="Знайти героя" autocomplete="off">
 <div id="list"></div>
 </aside>
-<main><div class="note"><div class="say"><p>Для Василя: голда спільна. На велосипеді їздити тільки вперед</p><p class="joke"><b>Чому Василь назвався Тотем?</b> <span id="joke"></span></p><button id="more" type="button">Ще анекдот</button></div><div id="dance" role="img" aria-label="Піксельний шаман танцює з тотемами"></div></div><div id="main"></div></main>
+<main><div class="note" id="note"><button id="close" type="button" aria-label="Закрити нотатку" title="Закрити">×</button><div class="say"><p>Для Василя: голда спільна. На велосипеді їздити тільки вперед</p><p class="joke"><b>Чому Василь назвався Тотем?</b> <span id="joke"></span></p><button id="more" type="button">Ще анекдот</button></div><div id="dance" role="img" aria-label="Піксельний шаман танцює з тотемами"></div></div><div id="main"></div></main>
 </div>
 <script>
 {
@@ -137,7 +140,7 @@ function show(s, push) {
 </section>
 <section class="wide ant"><h2>Як зібрати антикваріат</h2><ul class="anti">${h.anti.map(a => `<li tabindex="0" data-k="${e(keyOf(a))}">${pic(a)}<span title="${e(a.n)}">${e(a.n)}</span><span class="from">${a.from.map(p => `<img src="${e(p.i)}" alt="${e(p.n)}"${RC[keyOf(p)] ? ` data-k="${e(keyOf(p))}"` : ""}>`).join('')}</span><b>${a.g.toLocaleString('uk')}<img class="g" src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/icons/gold.png" alt="золота"></b></li>`).join('')}</ul></section>
 </div>
-<footer>Дані від ${e(DATA.date)}, <a href="https://dotacounterpick.com/uk/midway-of-madness/${e(h.s)}" target="_blank" rel="noopener">dotacounterpick.com</a></footer>`;
+<footer>Дані від ${e(DATA.date)}, <a href="https://dotacounterpick.com/uk/midway-of-madness/${e(h.s)}" target="_blank" rel="noopener">dotacounterpick.com</a><button id="back" type="button">Показати нотатку для Василя</button></footer>`;
   document.querySelectorAll('#list button').forEach(b => b.setAttribute('aria-current', b.dataset.s === h.s));
   document.title = h.n + ': збірка Midway';
   if (push) { history.replaceState(null, '', '#' + h.s); scrollTo(0, 0); }
@@ -188,6 +191,15 @@ document.addEventListener('focusin', ev => { if (!touch && ev.target.matches('[d
 document.addEventListener('click', ev => { if (!touch) return; const el = near(ev); if (!el || el === tipFor) hideTip(); else showTip(el); });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') hideTip(); });
 addEventListener('scroll', hideTip, true);
+// нотатку можна закрити, вибір запам'ятовується
+function note(off, save) {
+  $('note').hidden = off; document.body.classList.toggle('nonote', off);
+  if (save) try { localStorage.midwayNote = off ? 'off' : ''; } catch {}
+}
+let noteOff = false; try { noteOff = localStorage.midwayNote === 'off'; } catch {}
+note(noteOff);
+$('close').addEventListener('click', () => note(true, true));
+document.addEventListener('click', ev => { if (ev.target.id === 'back') { note(false, true); $('note').scrollIntoView({ block: 'center' }); $('close').focus({ preventScroll: true }); } });
 // піксельні спрайти: задано ліву половину, права дзеркальна
 const COL = { k: '#1b1226', s: '#3f7fd0', h: '#e8471c', e: '#fff27a', w: '#ffffff', r: '#7a35b8', g: '#e39a12', b: '#9a5a24', t: '#1fa58c' };
 const HEAD = ['......h.h', '......hhh', '.....hhhh', '....khhhh', '....kssss', '....kseks', '....kssss', '....ksswk', '.....kkkk'];
