@@ -171,8 +171,15 @@ const RUBICK_JOKES = [
   'Команда питає: «Павле, який у тебе план?» А він: «Зараз побачу ваш і скажу».',
   'Бо навіть цей анекдот спершу розповів Василь.',
 ];
-// по черзі: Тотем, Rocketa, Rubick, Тотем…
-const JOKES = TOTEM_JOKES.flatMap((t, i) => [['Чому Василь назвався Тотем?', t], ['Чому Василь назвався Rocketa?', ROCKETA_JOKES[i]], ['Чому Павло це Rubick?', RUBICK_JOKES[i]]]);
+const VALERA_JOKES = [
+  'Бо на базі всім каже «don’t be evil», а сам уже доїдає спільну голду.',
+  'Бо нік «beev1l» був зайнятий. Теж ним.',
+  'Бо це не нік, а прохання від команди. Він його прочитав і не послухав.',
+  'Бо замість «i» поставив одиницю: стільки разів він поділився голдою.',
+  'Бо добрий аж до першого рошана. Далі вже просто Валера.',
+];
+// по черзі: Тотем, Rocketa, Rubick, dontbeev1l, Тотем…
+const JOKES = TOTEM_JOKES.flatMap((t, i) => [['Чому Василь назвався Тотем?', t], ['Чому Василь назвався Rocketa?', ROCKETA_JOKES[i]], ['Чому Павло це Rubick?', RUBICK_JOKES[i]], ['Чому Валера dontbeev1l?', VALERA_JOKES[i]]]);
 let joke = Math.floor(Math.random() * JOKES.length);
 const tell = () => { [$('nick').textContent, $('joke').textContent] = JOKES[joke++ % JOKES.length]; };
 $('more').addEventListener('click', tell);
