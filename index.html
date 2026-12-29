@@ -99,7 +99,7 @@ footer{color:var(--dim);font-size:14px;margin-top:22px}footer a{color:var(--gold
 <input id="q" type="search" placeholder="Знайти героя" aria-label="Знайти героя" autocomplete="off">
 <div id="list"></div>
 </aside>
-<main><div class="note" id="note"><button id="close" type="button" aria-label="Закрити нотатку" title="Закрити">×</button><div class="say"><p>Для Василя: голда спільна. На велосипеді їздити тільки вперед</p><p class="joke"><b>Чому Василь назвався <span id="nick"></span>?</b> <span id="joke"></span></p><button id="more" type="button">Ще анекдот</button></div><div id="dance" role="img" aria-label="Піксельний шаман танцює з тотемами"></div></div><div id="main"></div></main>
+<main><div class="note" id="note"><button id="close" type="button" aria-label="Закрити нотатку" title="Закрити">×</button><div class="say"><p>Для Василя: голда спільна. На велосипеді їздити тільки вперед</p><p class="joke"><b id="nick"></b> <span id="joke"></span></p><button id="more" type="button">Ще анекдот</button></div><div id="dance" role="img" aria-label="Піксельний шаман танцює з тотемами"></div></div><div id="main"></div></main>
 </div>
 <script>
 {
@@ -164,8 +164,15 @@ const ROCKETA_JOKES = [
   'Бо назад не повертається. Велосипед у нього, до речі, такий самий.',
   'Команда рахує: «Три, два, один, заходимо!» А Василь полетів ще на «три».',
 ];
-// по черзі: Тотем, Rocketa, Тотем…
-const JOKES = TOTEM_JOKES.flatMap((t, i) => [['Тотем', t], ['Rocketa', ROCKETA_JOKES[i]]]);
+const RUBICK_JOKES = [
+  'Бо свого нічого не має, зате чужим користується краще за власника.',
+  'Бо вкрав у Василя ракету, вкрав тотем, а тепер придивляється до велосипеда.',
+  'Бо коли голда спільна, він дякує так, ніби вона вже його.',
+  'Команда питає: «Павле, який у тебе план?» А він: «Зараз побачу ваш і скажу».',
+  'Бо навіть цей анекдот спершу розповів Василь.',
+];
+// по черзі: Тотем, Rocketa, Rubick, Тотем…
+const JOKES = TOTEM_JOKES.flatMap((t, i) => [['Чому Василь назвався Тотем?', t], ['Чому Василь назвався Rocketa?', ROCKETA_JOKES[i]], ['Чому Павло це Rubick?', RUBICK_JOKES[i]]]);
 let joke = Math.floor(Math.random() * JOKES.length);
 const tell = () => { [$('nick').textContent, $('joke').textContent] = JOKES[joke++ % JOKES.length]; };
 $('more').addEventListener('click', tell);
