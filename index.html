@@ -59,7 +59,7 @@ h3{font-size:14px;color:var(--dim);font-weight:600;margin-bottom:8px}
 .note{position:relative;padding-right:56px!important;background:var(--gold);color:#11151b;border-radius:10px;padding:10px 16px;margin-bottom:18px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
 .say{flex:1 1 300px}.joke{font-weight:400;margin-top:4px;min-height:3em;max-width:95ch}
 #more{min-height:36px;padding:0 14px;margin-top:6px;border:0;border-radius:8px;background:#11151b;color:#fff;font-size:14px;cursor:pointer}#more:focus-visible{outline-color:#11151b}
-@media(max-width:760px){.joke{min-height:6em}}
+@media(max-width:760px){.joke{min-height:7.5em}}
 #dance{display:flex;align-items:flex-end;gap:10px;height:66px}
 #dance svg{display:block;height:auto;shape-rendering:crispEdges}
 #dance .t{width:33px;transform-origin:50% 100%;animation:hop .8s infinite}
@@ -171,6 +171,13 @@ const RUBICK_JOKES = [
   'Бо хотів написати Rubick, але правильні літери ще ні в кого не вкрав.',
   'Бо щоразу, як краде чужий скіл, кричить це на всю карту. Так капсом і записали.',
 ];
+const SLEEP_JOKES = [
+  'Бо вкрав сон у Bane і одразу перевірив на собі.',
+  'Команда кричить: «Павле, ульту!» А з мікрофона у відповідь: «Хр-р-р».',
+  'Бо «THIS IS RYBIKKK» він кричить уві сні, а команда думає, що це план на бій.',
+  'Він не спить, він чекає на байбек. З подушкою.',
+  'Василь поїхав уперед, Валера шукає баг, а Павло прокинувся і питає: «Ми виграли?»',
+];
 const VALERA_JOKES = [
   'Бо на базі всім каже «don’t be evil», а сам уже доїдає спільну голду.',
   'Бо нік «beev1l» був зайнятий. Теж ним.',
@@ -184,8 +191,15 @@ const VALERA_JOKES = [
   'Бо на роботі каже «в мене все працює», і в доті після програного файту теж.',
   'Бо на мітингу він мовчить, бо вже шукає гру. А в грі мовчить, бо почався мітинг.',
 ];
-// по черзі; у Валери анекдотів удвічі більше, тому він двічі в колі
-const JOKES = TOTEM_JOKES.flatMap((t, i) => [['Чому Василь назвався Тотем?', t], ['Чому Валера dontbeev1l?', VALERA_JOKES[i + 5]], ['Чому Василь назвався Rocketa?', ROCKETA_JOKES[i]], ['Чому Павло THIS IS RYBIKKK?', RUBICK_JOKES[i]], ['Чому Валера dontbeev1l?', VALERA_JOKES[i]]]);
+// по черзі: Василь, Валера, Павло
+const JOKES = TOTEM_JOKES.flatMap((t, i) => [
+  ['Чому Василь назвався Тотем?', t],
+  ['Чому Валера dontbeev1l?', VALERA_JOKES[i + 5]],
+  ['Чому Павло засинає у відповідальний момент?', SLEEP_JOKES[i]],
+  ['Чому Василь назвався Rocketa?', ROCKETA_JOKES[i]],
+  ['Чому Валера dontbeev1l?', VALERA_JOKES[i]],
+  ['Чому Павло THIS IS RYBIKKK?', RUBICK_JOKES[i]],
+]);
 let joke = Math.floor(Math.random() * JOKES.length);
 const tell = () => { [$('nick').textContent, $('joke').textContent] = JOKES[joke++ % JOKES.length]; };
 $('more').addEventListener('click', tell);
